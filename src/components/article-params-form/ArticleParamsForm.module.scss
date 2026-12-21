@@ -1,10 +1,32 @@
+// Задаем размеры панели и стрелки в одном месте
+
+.panel {
+	// На узком экране уменьшаем стрелку чтобы осталось место полям
+	--arrow-size: clamp(48px, 12vw, 100px);
+
+	// Оставляем место справа чтобы стрелка всегда была видна
+	--panel-width: min(616px, calc(100vw - var(--arrow-size)));
+}
+
 .container {
 	position: fixed;
+
+	// Начинаем панель от верхнего края окна
+	top: 0;
 	left: 0;
-	width: 616px;
+
+	// Показываем панель поверх содержимого статьи
+	z-index: 1;
+
+	// Используем доступную ширину панели
+	width: var(--panel-width);
 	height: 100%;
-	overflow: scroll;
-	transform: translate(-616px);
+
+	// Показываем прокрутку только когда содержимое не помещается по высоте
+	overflow-y: auto;
+
+	// Сдвигаем закрытую панель влево на всю ее ширину
+	transform: translateX(-100%);
 	transition: transform 0.5s ease;
 }
 
@@ -16,11 +38,18 @@
 	display: flex;
 	flex-shrink: 0;
 	flex-direction: column;
+
+	// Оставляем одинаковые промежутки между полями и разделителем
+	row-gap: 50px;
 	box-sizing: border-box;
-	width: 616px;
+
+	// Растягиваем форму на ширину панели
+	width: 100%;
 	height: auto;
 	min-height: 100%;
-	padding: 50px 31px;
+
+	// На узком экране оставляем больше места для полей
+	padding: 50px clamp(16px, 5vw, 31px);
 	background-color: #fff;
 	border-right: 1px solid #000;
 }
@@ -28,5 +57,8 @@
 .bottomContainer {
 	display: flex;
 	justify-content: space-between;
+
+	// Оставляем просвет между кнопками когда панель узкая
+	gap: 12px;
 	margin-top: auto;
 }

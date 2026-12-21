@@ -17,10 +17,13 @@ export const ArrowButton = ({
 }: ArrowButtonProps): React.JSX.Element => {
   return (
     /* Не забываем указаывать role и aria-label атрибуты для интерактивных элементов */
-    <div
-      role="button"
+    // Используем обычную кнопку чтобы стрелка работала и с клавиатуры
+    <button
+      // Указываем тип чтобы нажатие не отправляло форму
+      type="button"
       aria-label="Открыть/Закрыть форму параметров статьи"
-      tabIndex={0}
+      // Сообщаем вспомогательным программам открыта ли панель
+      aria-expanded={isOpen}
       className={clsx(styles.container, { [styles.container_open]: isOpen })}
       onClick={onClick}
     >
@@ -29,6 +32,7 @@ export const ArrowButton = ({
         alt="иконка стрелочки"
         className={clsx(styles.arrow, { [styles.arrow_open]: isOpen })}
       />
-    </div>
+      {/* Кнопка заканчивается после изображения стрелки */}
+    </button>
   );
 };

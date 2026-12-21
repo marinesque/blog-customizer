@@ -4,17 +4,36 @@
 	justify-content: center;
 	align-items: center;
 	row-gap: 24px;
-	max-width: var(--container-width, auto);
 	margin: 0 auto;
 	padding: 72px 0 144px;
 }
 
+// Ограничиваем ширину текста и узкой фотографии настройкой статьи
+
+.article > * {
+	// На маленьком экране оставляем небольшие поля по краям
+	max-width: min(var(--container-width, 100%), calc(100% - 32px));
+}
+
 .titleDescription {
-	max-width: 550px;
+	// Держим подзаголовок узким чтобы он выглядел как в макете
+	max-width: min(550px, calc(100% - 32px));
 }
 
 .image {
 	width: 100%;
-	height: auto;
+
+	// Сохраняем высоту фото в обоих вариантах и уменьшаем ее на узких экранах
+	height: min(62.5vw, 1000px);
 	margin-top: 26px;
+
+	// Обрезаем фото по краям если оно не помещается по ширине
+	object-fit: cover;
+}
+
+// Разрешаем широкому фото занять всю ширину вплоть до исходного размера
+
+.image_wide {
+	// Ограничиваем максимальную ширину размером файла
+	max-width: 1600px;
 }
