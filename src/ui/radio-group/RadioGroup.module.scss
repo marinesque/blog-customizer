@@ -25,7 +25,9 @@
 	justify-content: center;
 	align-items: center;
 	box-sizing: border-box;
-	width: 124px;
+
+	// Уменьшаем кнопки на узком экране чтобы весь ряд помещался в панели
+	width: clamp(64px, 20vw, 124px);
 	height: 35px;
 	text-align: center;
 	border-right: 1px solid #000;
@@ -36,6 +38,16 @@
 
 .label:hover {
 	background-color: #ffedab;
+}
+
+// Выделяем кнопку на которую пользователь перешел с клавиатуры
+
+.input:focus-visible + .label {
+	// Обводим текущую кнопку чтобы было видно куда попал фокус
+	outline: 2px solid #000;
+
+	// Сдвигаем обводку внутрь чтобы она не перекрывала соседнюю кнопку
+	outline-offset: -2px;
 }
 
 .item[data-checked='true'] .label {

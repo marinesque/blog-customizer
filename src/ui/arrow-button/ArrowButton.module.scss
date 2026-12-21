@@ -1,15 +1,30 @@
 .container {
 	position: fixed;
 	top: 31px;
+
+	// Держим стрелку у левого края окна
+	left: 0;
+
+	// Оставляем стрелку над панелью во время ее движения
+	z-index: 2;
 	display: flex;
 	flex-shrink: 0;
 	justify-content: center;
 	align-items: center;
 	box-sizing: border-box;
-	width: 100px;
-	height: 100px;
+
+	// Берем ширину из панели. Для отдельной стрелки есть обычный размер
+	width: var(--arrow-size, 100px);
+
+	// Делаем высоту равной ширине чтобы кнопка была квадратной
+	height: var(--arrow-size, 100px);
 	background-color: #000;
-	border-right: 1px;
+
+	// Убираем рамку которую браузер добавляет кнопке
+	border: 0;
+
+	// Показываем что по стрелке можно нажать
+	cursor: pointer;
 	transition: transform 0.5s ease;
 }
 
@@ -22,7 +37,8 @@
 }
 
 .container_open {
-	transform: translate(616px);
+	// Сдвигаем стрелку к правому краю открытой панели
+	transform: translateX(var(--panel-width, 616px));
 }
 
 .arrow {

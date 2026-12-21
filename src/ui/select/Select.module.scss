@@ -15,6 +15,9 @@
 	width: 24px;
 	margin-top: -12px;
 	transition: transform 0.2s ease-in-out, margin-top 0.2s ease-in-out;
+
+	// Пропускаем клик через значок чтобы он открывал список как остальная часть поля
+	pointer-events: none;
 }
 
 .placeholder {

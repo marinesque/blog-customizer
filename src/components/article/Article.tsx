@@ -1,14 +1,22 @@
 import { clsx } from 'clsx';
-// Сообщаем вебпаку, что этот файл использует это изображение.
+// Сообщаем вебпаку, что этот файл использует это изображение
 import plane from 'src/images/plane.png';
 import { Text } from 'src/ui/text';
 
 import styles from './Article.module.scss';
 
-export const Article = (): React.JSX.Element => {
+// Описываем настройку ширины фотографии
+type ArticleProps = {
+  // Фотография может быть широкой или занимать ширину текстовой колонки
+  isWide: boolean;
+};
+
+// Получаем признак широкого вида от страницы
+export const Article = ({ isWide }: ArticleProps): React.JSX.Element => {
   return (
     <article className={clsx(styles.article)}>
-      <Text as="h1" size={45} weight={800} uppercase dynamicLite>
+      {/* Выравниваем заголовок по центру даже когда он переносится */}
+      <Text as="h1" size={45} weight={800} uppercase align="center" dynamicLite>
         Портрет Западной Швейцарии
       </Text>
       <div className={styles.titleDescription}>
@@ -16,8 +24,17 @@ export const Article = (): React.JSX.Element => {
           Примитивист Фиштр расписывает новый бюджетный авиалайнер
         </Text>
       </div>
-      <img className={styles.image} src={plane} alt="Картинка самолета" />
-      <Text dynamic size={18} fontStyle="italic">
+      {/* Показываем ту же фотографию при любой ширине */}
+      <img
+        // В широком виде фотография выходит за края текстовой колонки
+        className={clsx(styles.image, { [styles.image_wide]: isWide })}
+        // Берем готовое изображение самолета
+        src={plane}
+        // Описываем фото для тех кто читает страницу с озвучиванием
+        alt="Картинка самолета"
+      />
+      {/* Подпись под фото остается по центру если занимает несколько строк */}
+      <Text dynamic size={18} fontStyle="italic" align="center">
         Фото: Hans-Peter Gauster , &quot;Bombardier CSeries CS300 HB-JCA&quot; © 2017 CC
         BY-SA 2.0
       </Text>
