@@ -11,7 +11,8 @@ import type { CSSProperties } from 'react';
 // Используем общий тип настроек для страницы и формы
 import type { ArticleStateType } from 'src/constants/articleProps';
 
-import styles from './app.module.scss';
+// Подключаем стили контейнера с именем модуля из проекта
+import styles from './index.module.scss';
 
 export const App = (): React.JSX.Element => {
   // Храним настройки которые сейчас действуют на странице
